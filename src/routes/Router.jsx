@@ -4,11 +4,25 @@ import About from "../pages/About";
 import Career from "../pages/Career";
 import SingUp from "../pages/SingUp";
 import Login from "../pages/Login";
+import CategoryNews from "../pages/CategoryNews";
+import Home from "../pages/Home";
 
 const router = createBrowserRouter([
   {
     path: '/',
-    Component: HomeLayout
+    Component: HomeLayout,
+    children: [
+      {
+        index: true,
+        Component: Home
+      },
+      {
+        path: "category/:id",
+        loader: () => fetch('/news.json'),
+        hydrateFallbackElement: <h2>Loading...</h2>,
+        Component: CategoryNews
+      }
+    ]
   },
   {
     path: 'about',
